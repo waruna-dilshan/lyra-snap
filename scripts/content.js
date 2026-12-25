@@ -32,11 +32,10 @@
     const originalOverflow = document.documentElement.style.overflow;
     const originalScrollBehavior = document.documentElement.style.scrollBehavior;
 
-    // Smooth scrolling disable කරලා instant scroll කරන්න
+
     document.documentElement.style.scrollBehavior = "auto";
     document.documentElement.style.overflow = "hidden";
 
-    // පිටුවේ මැද ඉඳලා start කළත් උඩටම scroll වෙලා පටන් ගන්න
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     await sleep(300);
 
@@ -58,7 +57,6 @@
     const ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false; // Crisp, sharp text & borders
 
-    // 1px gap/seam lines පේන එක නවත්වන්න page background color එක fill කරන්න
     const bgColor = window.getComputedStyle(document.body).backgroundColor;
     const htmlBg = window.getComputedStyle(document.documentElement).backgroundColor;
     ctx.fillStyle =
@@ -69,7 +67,7 @@
         : "#0d1117";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // 2px overlap එකක් එක්ක scroll steps හදන්න (seam lines 100% නැති වෙන්න)
+ 
     const step = Math.max(100, viewportHeight - 2);
     const yPositions = [];
     for (let y = 0; y < totalHeight; y += step) {
@@ -80,7 +78,7 @@
       const y = yPositions[i];
       window.scrollTo({ top: y, left: 0, behavior: "instant" });
 
-      // පළවෙනි frame එකෙන් පස්සේ fixed/sticky headers hide කරන්න
+
       if (i > 0) {
         for (const item of fixedElements) {
           item.el.style.visibility = "hidden";
@@ -109,7 +107,7 @@
       });
     }
 
-    // ඔක්කොම කලින් තිබ්බ විදිහට restore කරන්න
+
     for (const item of fixedElements) {
       item.el.style.visibility = item.originalVisibility;
       item.el.style.position = item.originalPosition;
@@ -118,7 +116,7 @@
     document.documentElement.style.scrollBehavior = originalScrollBehavior;
     window.scrollTo(originalScrollX, originalScrollY);
 
-    // Lossless PNG එක storage එකේ save කරලා Preview tab එක open කරන්න
+   
     const dataUrl = canvas.toDataURL("image/png");
     const safeTitle = (document.title || "screenshot")
       .replace(/[^a-z0-9]/gi, "_")
