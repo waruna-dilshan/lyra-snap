@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="../icons/icon48.png" alt="LyraSnap Logo" class="logo-img" />
+      <div>
+        <h3>LyraSnap</h3>
+        <p class="subtitle">Unlimited Full-Page Capture</p>
+      </div>
+    </div>
+
+    <button id="captureBtn" class="btn-primary">
+      <span>Capture Full Page</span>
+    </button>
+
+    <div id="statusBox" class="hidden">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <span id="statusText">Starting...</span>
+    </div>
+
+    <div class="footer">
+      Developed by <strong>Lyra Intelligence</strong>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

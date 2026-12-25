@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "LyraSnap - Unlimited Full Page Screenshot",
+  "version": "1.2.0",
+  "description": "Fast, unlimited, privacy-first full-page screenshot extension with preview, crop, and multi-format export. Developed by Lyra Intelligence.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LyraSnap Preview | Lyra Intelligence</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="brand">
+     <div class="brand-title">
+        <img src="../icons/icon48.png" alt="LyraSnap Logo" class="brand-logo" />
+        <h2>LyraSnap</h2>
+        <span class="badge">by Lyra Intelligence</span>
+      </div>
+      <span id="fileInfo" class="file-meta">Preview • Right-click image to copy</span>
+    </div>
+
+    <div class="controls">
+      <button id="cropToggleBtn" class="btn btn-secondary">✂️ Crop</button>
+      <button id="applyCropBtn" class="btn btn-success hidden">✓ Apply Crop</button>
+      <button id="cancelCropBtn" class="btn btn-secondary hidden">✕ Cancel</button>
+      <button id="resetImgBtn" class="btn btn-secondary hidden">↺ Reset</button>
+
+      <div class="divider"></div>
+
+      <label class="toggle-label" title="Add Lyra Intelligence footer strip to downloaded image">
+        <input type="checkbox" id="brandStampToggle" />
+        <span>Brand Footer</span>
+      </label>
+
+      <button id="copyBtn" class="btn btn-secondary">Copy</button>
+      <button id="downloadPng" class="btn btn-primary">PNG</button>
+      <button id="downloadJpg" class="btn btn-secondary">JPG</button>
+      <button id="downloadPdf" class="btn btn-secondary">PDF</button>
+    </div>
+  </header>
+
+  <main class="preview-area">
+    <div class="image-wrapper" id="imageWrapper">
+      <img id="previewImg" alt="Full Page Screenshot Preview" draggable="false" />
+      <div id="cropOverlay" class="crop-overlay hidden">
+        <div id="cropBox" class="crop-box hidden">
+          <span id="cropDims" class="crop-dims"></span>
+        </div>
+      </div>
+      <div id="previewBrandFooter" class="brand-footer hidden">
+        <span>Captured by <strong>LyraSnap</strong></span>
+        <span id="footerMeta"></span>
+        <span>Developed by <strong>Lyra Intelligence</strong></span>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden">Copied to clipboard!</div>
+
+  <footer class="page-footer no-print">
+    LyraSnap v1.2 • Developed by <strong>Lyra Intelligence</strong>
+  </footer>
+
+  <script src="preview.js"></script>
+</body>
+</html>
