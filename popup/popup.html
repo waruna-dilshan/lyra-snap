@@ -9,20 +9,36 @@
     <div class="header">
       <img src="../icons/icon48.png" alt="LyraSnap Logo" class="logo-img" />
       <div>
-        <h3>LyraSnap</h3>
+        <h3>LyraSnap <span class="ver">v2.0</span></h3>
         <p class="subtitle">Unlimited Full-Page Capture</p>
       </div>
     </div>
 
+    <!-- Capture Mode Tabs -->
+    <div class="segmented-control">
+      <button type="button" class="seg-btn active" data-mode="full">Full Page</button>
+      <button type="button" class="seg-btn" data-mode="visible">Visible Area</button>
+    </div>
+
     <button id="captureBtn" class="btn-primary">
-      <span>Capture Full Page</span>
+      <span>Capture Screen</span>
+      <span class="kbd">Ctrl+Shift+S</span>
     </button>
 
+    <!-- Pro Telemetry Progress Box -->
     <div id="statusBox" class="hidden">
+      <div class="telemetry-row">
+        <span id="frameText">Preparing...</span>
+        <span id="etaText" class="eta-badge">0%</span>
+      </div>
       <div class="progress-bar">
         <div id="progressFill" class="progress-fill"></div>
       </div>
-      <span id="statusText">Starting...</span>
+      <div id="statusText" class="status-sub">Initializing adaptive engine...</div>
+      <div id="slowLoadBox" class="slow-load hidden">
+        <span id="slowLoadText">Some items are still loading...</span>
+        <button type="button" id="skipWaitBtn" class="skip-btn">Capture Now</button>
+      </div>
     </div>
 
     <div class="footer">
