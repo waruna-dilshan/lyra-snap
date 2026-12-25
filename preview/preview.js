@@ -45,9 +45,10 @@ chrome.storage.local.get("lyraSnapPreview", (result) => {
   originalDataUrl = currentData.dataUrl;
   activeDataUrl = currentData.dataUrl;
   previewImg.src = activeDataUrl;
-  document.title = `LyraSnap - ${currentData.title} | Lyra Intelligence`;
-  footerMeta.textContent = `${currentData.title} • ${currentData.timestamp}`;
-  fileInfo.textContent = `${currentData.title} • Right-click image to copy`;
+  document.title = `LyraSnap | Lyra Intelligence`;
+  // Timestamp එක විතරක් පෙන්නන්න (නම හෝ repo නම නැතුව)
+  footerMeta.textContent = `${currentData.timestamp}`;
+  fileInfo.textContent = `Right-click image to copy`;
 });
 
 // Brand Footer Toggle
@@ -202,7 +203,8 @@ function buildExportCanvas(format = "png") {
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#71717a";
-        ctx.fillText(`${currentData.title} • ${currentData.timestamp}`, canvas.width / 2, midY);
+        // Timestamp එක විතරක් draw කරන්න
+        ctx.fillText(`${currentData.timestamp}`, canvas.width / 2, midY);
 
         ctx.textAlign = "right";
         ctx.fillStyle = "#f5f5f7";
@@ -296,7 +298,7 @@ function triggerDownload(url, ext) {
   if (!currentData) return;
   const link = document.createElement("a");
   link.href = url;
-  link.download = `LyraSnap_by_LyraIntelligence_${currentData.title}_${currentData.timestamp}.${ext}`;
+  link.download = `LyraSnap_by_LyraIntelligence_${currentData.timestamp}.${ext}`;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -340,7 +342,7 @@ downloadPdfBtn.addEventListener("click", async () => {
       const pdfUrl = URL.createObjectURL(pdfBlob);
       const link = document.createElement("a");
       link.href = pdfUrl;
-      link.download = `LyraSnap_by_LyraIntelligence_${currentData.title}_${currentData.timestamp}.pdf`;
+      link.download = `LyraSnap_by_LyraIntelligence_${currentData.timestamp}.pdf`;
       document.body.appendChild(link);
       link.click();
       link.remove();
