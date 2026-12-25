@@ -1,5 +1,5 @@
 /**
- * LyraSnap - Unlimited Full-Page Screenshot Engine
+ * LyraSnap - Unlimited Full-Page Screenshot Engine (v2.0 Seam-Free)
  * Developed by Lyra Intelligence
  */
 (async () => {
@@ -58,8 +58,21 @@
     const ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false; // Crisp, sharp text & borders
 
+    // 1px gap/seam lines පේන එක නවත්වන්න page background color එක fill කරන්න
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const htmlBg = window.getComputedStyle(document.documentElement).backgroundColor;
+    ctx.fillStyle =
+      bgColor && bgColor !== "rgba(0, 0, 0, 0)"
+        ? bgColor
+        : htmlBg && htmlBg !== "rgba(0, 0, 0, 0)"
+        ? htmlBg
+        : "#0d1117";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 2px overlap එකක් එක්ක scroll steps හදන්න (seam lines 100% නැති වෙන්න)
+    const step = Math.max(100, viewportHeight - 2);
     const yPositions = [];
-    for (let y = 0; y < totalHeight; y += viewportHeight) {
+    for (let y = 0; y < totalHeight; y += step) {
       yPositions.push(y);
     }
 
